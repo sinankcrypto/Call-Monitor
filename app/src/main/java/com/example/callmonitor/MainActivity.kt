@@ -19,7 +19,6 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.callmonitor.data.ApiConfig
 import com.example.callmonitor.data.CallMonitorPreferences
-import com.example.callmonitor.data.HttpMethod
 import com.example.callmonitor.data.PopupPosition
 import com.example.callmonitor.databinding.ActivityMainBinding
 import com.example.callmonitor.service.CallerOverlayService
@@ -117,14 +116,8 @@ class MainActivity : AppCompatActivity() {
         val config = preferences.getConfig()
         binding.switchScreeningEnabled.isChecked = config.isScreeningEnabled
         binding.switchAutoDismiss.isChecked = config.autoDismissOnCallEnd
-        binding.etEndpointUrl.setText(config.endpointUrl)
-        binding.etAuthHeaderName.setText(config.authHeaderName)
-        binding.etAuthHeaderValue.setText(config.authHeaderValue)
-
-        when (config.method) {
-            HttpMethod.GET -> binding.toggleMethod.check(R.id.btnMethodGet)
-            HttpMethod.POST -> binding.toggleMethod.check(R.id.btnMethodPost)
-        }
+        binding.tvActiveServerUrl.text = BuildConfig.API_BASE_URL
+        binding.etAuthHeaderValue.setText(ApiConfig.stripTokenPrefix(config.authHeaderValue))
 
         when (config.popupPosition) {
             PopupPosition.TOP -> binding.togglePosition.check(R.id.btnPosTop)
@@ -179,9 +172,7 @@ class MainActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            if (!saveConfigFromUi(showFeedback = false)) {
-                return@setOnClickListener
-            }
+            saveConfigFromUi(showFeedback = false)
 
             warnIfOverlayMissing()
             CallerOverlayService.startLookup(
@@ -216,31 +207,14 @@ class MainActivity : AppCompatActivity() {
         preferences.saveConfig(current.copy(popupPosition = selectedPosition()))
     }
 
-    private fun saveConfigFromUi(showFeedback: Boolean): Boolean {
-        val endpoint = binding.etEndpointUrl.text?.toString().orEmpty().trim()
-        val isValidUrl = endpoint.startsWith("https://", ignoreCase = true) ||
-            endpoint.startsWith("http://", ignoreCase = true)
-
-        if (!isValidUrl) {
-            binding.tilEndpointUrl.error = getString(R.string.msg_invalid_url)
-            return false
-        }
-        binding.tilEndpointUrl.error = null
-
+    private fun saveConfigFromUi(showFeedback: Boolean) {
         val current = preferences.getConfig()
-        val updated = ApiConfig(
-            endpointUrl = endpoint,
-            method = if (binding.toggleMethod.checkedButtonId == R.id.btnMethodPost) {
-                HttpMethod.POST
-            } else {
-                HttpMethod.GET
-            },
-            authHeaderName = binding.etAuthHeaderName.text?.toString().orEmpty().trim()
-                .ifEmpty { "Authorization" },
-            authHeaderValue = binding.etAuthHeaderValue.text?.toString().orEmpty().trim(),
+        val updated = current.copy(
+            authHeaderValue = ApiConfig.formatAuthHeaderValue(
+                binding.etAuthHeaderValue.text?.toString().orEmpty()
+            ),
             isScreeningEnabled = binding.switchScreeningEnabled.isChecked,
             autoDismissOnCallEnd = binding.switchAutoDismiss.isChecked,
-            popupDurationSeconds = current.popupDurationSeconds,
             popupPosition = selectedPosition()
         )
         preferences.saveConfig(updated)
@@ -248,7 +222,6 @@ class MainActivity : AppCompatActivity() {
         if (showFeedback) {
             Toast.makeText(this, R.string.msg_settings_saved, Toast.LENGTH_SHORT).show()
         }
-        return true
     }
 
     private fun selectedPosition(): PopupPosition {

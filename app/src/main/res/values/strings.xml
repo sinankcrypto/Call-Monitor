@@ -22,21 +22,15 @@
     <string name="label_auto_dismiss">Auto-dismiss when call ends</string>
 
     <!-- API Config -->
-    <string name="section_api_config">API Endpoint</string>
-    <string name="hint_endpoint_url">Endpoint URL (e.g. https://api.example.com/callers/{number})</string>
-    <string name="helper_endpoint_url">Use {number} placeholder, or GET appends ?number=… and POST sends JSON {&quot;number&quot;:&quot;…&quot;}</string>
-    <string name="label_http_method">HTTP Method</string>
-    <string name="method_get">GET</string>
-    <string name="method_post">POST</string>
-    <string name="hint_auth_header_name">Header Name (optional)</string>
-    <string name="hint_auth_header_value">Header Value / Token (optional)</string>
+    <string name="section_api_config">Server &amp; Popup Settings</string>
+    <string name="label_active_server">Active server</string>
+    <string name="hint_access_token">Access token</string>
     <string name="label_popup_position">Popup Position</string>
     <string name="position_top">Top</string>
     <string name="position_center">Center</string>
     <string name="position_bottom">Bottom</string>
     <string name="action_save_settings">Save Settings</string>
     <string name="msg_settings_saved">Settings saved</string>
-    <string name="msg_invalid_url">Enter a valid http:// or https:// endpoint URL</string>
 
     <!-- Testing -->
     <string name="section_test_lookup">Test Lookup &amp; Popup</string>

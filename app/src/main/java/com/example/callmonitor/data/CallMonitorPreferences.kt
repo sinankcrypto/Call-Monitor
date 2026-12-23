@@ -12,19 +12,17 @@ class CallMonitorPreferences(context: Context) {
     private val gson = Gson()
 
     fun getConfig(): ApiConfig {
-        val methodName = prefs.getString(KEY_METHOD, HttpMethod.GET.name)
-        val method = runCatching { HttpMethod.valueOf(methodName ?: HttpMethod.GET.name) }
-            .getOrDefault(HttpMethod.GET)
-
         val positionName = prefs.getString(KEY_POPUP_POSITION, PopupPosition.TOP.name)
         val position = runCatching { PopupPosition.valueOf(positionName ?: PopupPosition.TOP.name) }
             .getOrDefault(PopupPosition.TOP)
 
+        val savedToken = prefs.getString(KEY_AUTH_HEADER_VALUE, "").orEmpty()
+
         return ApiConfig(
-            endpointUrl = prefs.getString(KEY_ENDPOINT_URL, "").orEmpty(),
-            method = method,
-            authHeaderName = prefs.getString(KEY_AUTH_HEADER_NAME, "Authorization") ?: "Authorization",
-            authHeaderValue = prefs.getString(KEY_AUTH_HEADER_VALUE, "").orEmpty(),
+            endpointUrl = ApiConfig.incomingCallEndpoint(),
+            method = HttpMethod.POST,
+            authHeaderName = ApiConfig.AUTH_HEADER_NAME,
+            authHeaderValue = ApiConfig.formatAuthHeaderValue(savedToken),
             isScreeningEnabled = prefs.getBoolean(KEY_SCREENING_ENABLED, true),
             autoDismissOnCallEnd = prefs.getBoolean(KEY_AUTO_DISMISS, true),
             popupDurationSeconds = prefs.getInt(KEY_POPUP_DURATION, 60).coerceIn(10, 180),
@@ -34,10 +32,7 @@ class CallMonitorPreferences(context: Context) {
 
     fun saveConfig(config: ApiConfig) {
         prefs.edit()
-            .putString(KEY_ENDPOINT_URL, config.endpointUrl.trim())
-            .putString(KEY_METHOD, config.method.name)
-            .putString(KEY_AUTH_HEADER_NAME, config.authHeaderName.trim().ifEmpty { "Authorization" })
-            .putString(KEY_AUTH_HEADER_VALUE, config.authHeaderValue.trim())
+            .putString(KEY_AUTH_HEADER_VALUE, ApiConfig.formatAuthHeaderValue(config.authHeaderValue))
             .putBoolean(KEY_SCREENING_ENABLED, config.isScreeningEnabled)
             .putBoolean(KEY_AUTO_DISMISS, config.autoDismissOnCallEnd)
             .putInt(KEY_POPUP_DURATION, config.popupDurationSeconds.coerceIn(10, 180))
@@ -70,9 +65,6 @@ class CallMonitorPreferences(context: Context) {
 
     companion object {
         private const val PREFS_NAME = "call_monitor_prefs"
-        private const val KEY_ENDPOINT_URL = "endpoint_url"
-        private const val KEY_METHOD = "http_method"
-        private const val KEY_AUTH_HEADER_NAME = "auth_header_name"
         private const val KEY_AUTH_HEADER_VALUE = "auth_header_value"
         private const val KEY_SCREENING_ENABLED = "screening_enabled"
         private const val KEY_AUTO_DISMISS = "auto_dismiss_on_call_end"
