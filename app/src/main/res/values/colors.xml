@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="brand_primary">#FF2563EB</color>
+    <color name="brand_primary_dark">#FF1D4ED8</color>
+    <color name="surface_bg">#FFF4F6FA</color>
+    <color name="card_bg">#FFFFFFFF</color>
+    <color name="card_stroke">#FFE2E8F0</color>
+    <color name="text_primary">#FF0F172A</color>
+    <color name="text_secondary">#FF475569</color>
+    <color name="text_muted">#FF64748B</color>
+
+    <!-- Status colors -->
+    <color name="status_known">#FF059669</color>
+    <color name="status_known_bg">#FFD1FAE5</color>
+
+    <color name="status_new">#FFD97706</color>
+    <color name="status_new_bg">#FFFEF3C7</color>
+
+    <color name="status_error">#FFDC2626</color>
+    <color name="status_error_bg">#FFFEE2E2</color>
+
+    <color name="status_loading">#FF2563EB</color>
+    <color name="status_loading_bg">#FFDBEAFE</color>
+
+    <!-- High-contrast popup overlay colors -->
+    <color name="popup_surface">#F8111827</color>
+    <color name="popup_stroke">#FF334155</color>
+    <color name="popup_text_primary">#FFF8FAFC</color>
+    <color name="popup_text_secondary">#FF94A3B8</color>
+    <color name="popup_handle">#FF475569</color>
+</resources>

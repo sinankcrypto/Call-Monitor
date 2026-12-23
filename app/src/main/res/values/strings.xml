@@ -1,0 +1,73 @@
+<resources>
+    <string name="app_name">CallMonitor</string>
+    <string name="app_subtitle">Screens incoming calls and checks your API database</string>
+
+    <!-- Status / Permissions -->
+    <string name="section_permissions">Setup &amp; Permissions</string>
+    <string name="perm_screening_title">Call Screening Role</string>
+    <string name="perm_screening_desc">Required to detect incoming calls automatically</string>
+    <string name="perm_overlay_title">Display Over Other Apps</string>
+    <string name="perm_overlay_desc">Required to show caller popup during calls</string>
+    <string name="perm_notification_title">Notifications</string>
+    <string name="perm_notification_desc">Used for foreground status and fallback alerts</string>
+    <string name="perm_phone_state_title">Phone State (Optional)</string>
+    <string name="perm_phone_state_desc">Auto-dismiss popup when the call ends</string>
+    <string name="status_granted">Ready</string>
+    <string name="status_missing">Needed</string>
+    <string name="status_optional">Optional</string>
+    <string name="action_grant">Enable</string>
+
+    <!-- Screening Toggle -->
+    <string name="label_enable_screening">Enable Incoming Call Screening</string>
+    <string name="label_auto_dismiss">Auto-dismiss when call ends</string>
+
+    <!-- API Config -->
+    <string name="section_api_config">API Endpoint</string>
+    <string name="hint_endpoint_url">Endpoint URL (e.g. https://api.example.com/callers/{number})</string>
+    <string name="helper_endpoint_url">Use {number} placeholder, or GET appends ?number=… and POST sends JSON {&quot;number&quot;:&quot;…&quot;}</string>
+    <string name="label_http_method">HTTP Method</string>
+    <string name="method_get">GET</string>
+    <string name="method_post">POST</string>
+    <string name="hint_auth_header_name">Header Name (optional)</string>
+    <string name="hint_auth_header_value">Header Value / Token (optional)</string>
+    <string name="label_popup_position">Popup Position</string>
+    <string name="position_top">Top</string>
+    <string name="position_center">Center</string>
+    <string name="position_bottom">Bottom</string>
+    <string name="action_save_settings">Save Settings</string>
+    <string name="msg_settings_saved">Settings saved</string>
+    <string name="msg_invalid_url">Enter a valid http:// or https:// endpoint URL</string>
+
+    <!-- Testing -->
+    <string name="section_test_lookup">Test Lookup &amp; Popup</string>
+    <string name="hint_test_number">Phone number (e.g. +15551234567)</string>
+    <string name="action_test_api">Test API Popup</string>
+    <string name="action_simulate_known">Demo Existing</string>
+    <string name="action_simulate_new">Demo New</string>
+    <string name="msg_enter_test_number">Enter a phone number to test</string>
+    <string name="msg_overlay_fallback_hint">Overlay permission not granted — showing fallback notification</string>
+
+    <!-- History -->
+    <string name="section_recent_calls">Recent Screened Calls</string>
+    <string name="action_clear_history">Clear</string>
+    <string name="empty_history">No calls screened yet. Incoming calls and API tests will appear here.</string>
+
+    <!-- Popup & Notifications -->
+    <string name="badge_checking">CHECKING</string>
+    <string name="badge_existing">EXISTING</string>
+    <string name="badge_new">NEW</string>
+    <string name="badge_error">ERROR</string>
+    <string name="status_checking_database">Checking database…</string>
+    <string name="popup_new_caller_title">New Caller</string>
+    <string name="popup_new_caller_message">Not found in database</string>
+    <string name="popup_error_title">Lookup Failed</string>
+    <string name="popup_email_format">Email: %1$s</string>
+    <string name="popup_drag_hint">Drag to reposition</string>
+    <string name="content_desc_close">Close popup</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="notification_service_title">CallMonitor Active</string>
+    <string name="channel_service_name">Call Screening Status</string>
+    <string name="channel_service_description">Shown while checking an incoming call number</string>
+    <string name="channel_alerts_name">Caller Lookup Alerts</string>
+    <string name="channel_alerts_description">Fallback caller details when overlay permission is disabled</string>
+</resources>
